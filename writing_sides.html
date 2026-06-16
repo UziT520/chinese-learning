@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>书写练习 - 汉字选择 | 一边……一边……</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', 'Noto Sans SC', sans-serif; background: linear-gradient(135deg, #e8f0f5 0%, #d4e4ed 100%); min-height: 100vh; padding: 30px 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 2rem; }
+        .back-home {
+            display: inline-block;
+            background: rgba(40, 150, 114, 0.15);
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            color: #289672;
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+        .back-home:hover { background: rgba(40, 150, 114, 0.25); }
+        h1 { font-size: 1.8rem; color: #1e4663; margin-top: 0.5rem; }
+        .char-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin: 2rem 0; }
+        @media (max-width: 650px) { .char-grid { grid-template-columns: repeat(2, 1fr); } }
+        .char-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            text-decoration: none;
+            display: block;
+        }
+        .char-card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(0,0,0,0.12); }
+        .big-char { font-size: 4rem; font-weight: 500; color: #289672; font-family: 'Noto Sans SC', 'KaiTi', serif; }
+        .char-pinyin { font-size: 1rem; font-weight: 500; color: #1e4663; }
+        .progress-dot { display: inline-block; width: 10px; height: 10px; background: #ddd; border-radius: 50%; margin-top: 8px; }
+        .progress-dot.completed { background: #289672; box-shadow: 0 0 0 2px rgba(40,150,114,0.3); }
+        .tips-card { background: #fef9e8; border-radius: 24px; padding: 1rem; text-align: center; border-left: 6px solid #f4a261; margin-top: 1rem; }
+        .progress-summary { text-align: center; font-size: 0.85rem; margin-top: 0.5rem; color: #2c6e5c; font-weight: 500; }
+        .reset-btn {
+            background: none;
+            border: none;
+            font-size: 0.7rem;
+            color: #8aaec0;
+            cursor: pointer;
+            margin-left: 12px;
+            text-decoration: underline;
+        }
+        .reset-btn:hover { color: #c97e5a; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <a href="index.html" class="back-home">← 返回课程主目录</a>
+        <h1>✍️ 汉字书写练习</h1>
+        <div class="progress-summary">🌟 练习进度: <span id="completedCount">0</span> / <span id="totalCount">8</span>
+            <button class="reset-btn" id="resetBtn">🗑️ 重置全部进度</button>
+        </div>
+    </div>
+
+    <div class="char-grid">
+        <a href="char_bian.html" class="char-card">
+            <div class="big-char">边</div>
+            <div class="char-pinyin">biān</div>
+            <div class="progress-dot" id="dot-bian"></div>
+        </a>
+        <a href="char_ting.html" class="char-card">
+            <div class="big-char">听</div>
+            <div class="char-pinyin">tīng</div>
+            <div class="progress-dot" id="dot-ting"></div>
+        </a>
+        <a href="char_yin.html" class="char-card">
+            <div class="big-char">音</div>
+            <div class="char-pinyin">yīn</div>
+            <div class="progress-dot" id="dot-yin"></div>
+        </a>
+        <a href="char_le.html" class="char-card">
+            <div class="big-char">乐</div>
+            <div class="char-pinyin">yuè</div>
+            <div class="progress-dot" id="dot-le"></div>
+        </a>
+        <a href="char_ge.html" class="char-card">
+            <div class="big-char">歌</div>
+            <div class="char-pinyin">gē</div>
+            <div class="progress-dot" id="dot-ge"></div>
+        </a>
+        <a href="char_zou.html" class="char-card">
+            <div class="big-char">走</div>
+            <div class="char-pinyin">zǒu</div>
+            <div class="progress-dot" id="dot-zou"></div>
+        </a>
+        <a href="char_chang.html" class="char-card">
+            <div class="big-char">唱</div>
+            <div class="char-pinyin">chàng</div>
+            <div class="progress-dot" id="dot-chang"></div>
+        </a>
+        <a href="char_wu.html" class="char-card">
+            <div class="big-char">舞</div>
+            <div class="char-pinyin">wǔ</div>
+            <div class="progress-dot" id="dot-wu"></div>
+        </a>
+    </div>
+
+    <div class="tips-card">
+        <p>💡 点击任意汉字 → 观看笔顺动画 → 在田字格中练习书写 → 点击“完成”自动跳转下一个汉字</p>
+    </div>
+</div>
+
+<script>
+    const chars = ['bian', 'ting', 'yin', 'le', 'ge', 'zou', 'chang', 'wu'];
+    
+    function updateProgress() {
+        let completed = 0;
+        chars.forEach(c => {
+            const isCompleted = localStorage.getItem(`char_${c}_completed`) === 'true';
+            const dot = document.getElementById(`dot-${c}`);
+            if (dot) {
+                if (isCompleted) dot.classList.add('completed');
+                else dot.classList.remove('completed');
+            }
+            if (isCompleted) completed++;
+        });
+        document.getElementById('completedCount').innerText = completed;
+    }
+    
+    document.getElementById('resetBtn').addEventListener('click', () => {
+        if (confirm('⚠️ 确定重置所有汉字的练习进度吗？')) {
+            chars.forEach(c => localStorage.removeItem(`char_${c}_completed`));
+            updateProgress();
+        }
+    });
+    
+    updateProgress();
+    window.addEventListener('storage', updateProgress);
+    document.getElementById('totalCount').innerText = chars.length;
+</script>
+</body>
+</html>

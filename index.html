@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>汉语学习平台 - 语法专项：一边……一边……</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #e8f0f5 0%, #d4e4ed 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 2rem; }
+        .logo {
+            background: linear-gradient(135deg, #1e6f5c 0%, #289672 100%);
+            display: inline-block;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        h1 { font-size: 2.2rem; color: #1e4663; margin-bottom: 0.3rem; }
+        .welcome-text {
+            background: rgba(255,255,255,0.7);
+            display: inline-block;
+            padding: 0.4rem 1.5rem;
+            border-radius: 60px;
+            margin-top: 0.8rem;
+            font-size: 0.95rem;
+            color: #289672;
+            font-weight: 500;
+        }
+        .encouragement {
+            background: linear-gradient(135deg, #fef9e8 0%, #fff5e6 100%);
+            border-radius: 28px;
+            padding: 1rem 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            border-left: 6px solid #f4a261;
+            border-right: 6px solid #f4a261;
+        }
+        .encouragement p { font-size: 1rem; color: #c97e00; font-weight: 500; }
+        .course-card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+            margin-bottom: 2rem;
+        }
+        .course-header {
+            background: linear-gradient(135deg, #1e6f5c 0%, #289672 100%);
+            padding: 1.5rem 2rem;
+            color: white;
+        }
+        .course-level {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            border-radius: 100px;
+            padding: 0.2rem 1rem;
+            font-size: 0.75rem;
+            margin-bottom: 0.6rem;
+        }
+        .course-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .course-desc { opacity: 0.9; font-size: 0.9rem; }
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+        }
+        .catalog-card {
+            background: #f8f9fc;
+            border-radius: 24px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #eef2f8;
+            text-align: center;
+        }
+        .catalog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+            border-color: #289672;
+            background: white;
+        }
+        .catalog-icon { font-size: 2.8rem; margin-bottom: 0.5rem; }
+        .catalog-card h3 { font-size: 1.2rem; color: #289672; margin-bottom: 0.4rem; }
+        .catalog-card p { font-size: 0.8rem; color: #6c757d; margin-bottom: 0.2rem; }
+        .tips-card {
+            background: #fef9e8;
+            border-radius: 24px;
+            padding: 1.2rem 1.5rem;
+            border-left: 6px solid #f4a261;
+            margin-bottom: 1.5rem;
+        }
+        .tips-card h4 { color: #c97e00; margin-bottom: 0.5rem; }
+        .tips-card ul { margin-left: 1.2rem; color: #5a6e7c; font-size: 0.85rem; }
+        .tips-card li { margin-bottom: 0.3rem; }
+        .footer-encouragement {
+            text-align: center;
+            padding: 1.2rem;
+            background: #e8f0f5;
+            border-radius: 28px;
+            margin-top: 0.8rem;
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 1.6rem; }
+            .catalog-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">🌏 汉语学习平台</div>
+        <h1>📚 语法专项：一边……一边……</h1>
+        <div class="welcome-text">🎧 一边听音乐，一边学中文</div>
+    </div>
+    <div class="encouragement">
+        <p>🌟 每天进步一点点，你的中文会越来越好！ 🌟</p>
+    </div>
+    <div class="course-card">
+        <div class="course-header">
+            <div class="course-level">🎯 核心语法 | 一边……一边……</div>
+            <div class="course-title">📘 同时做两件事</div>
+            <div class="course-desc">学习目标：掌握“一边A，一边B”结构，表达两个动作同时进行</div>
+        </div>
+        <div class="catalog-grid">
+            <div class="catalog-card" onclick="location.href='textbook_sides.html'">
+                <div class="catalog-icon">📖</div>
+                <h3>课文与对话</h3>
+                <p>情景故事 + 拼音标注 + 音频朗读</p>
+            </div>
+            <div class="catalog-card" onclick="location.href='grammar_sides.html'">
+                <div class="catalog-icon">📝</div>
+                <h3>语法精讲</h3>
+                <p>“一边……一边……”结构 + 丰富例句</p>
+            </div>
+            <div class="catalog-card" onclick="location.href='writing_sides.html'">
+                <div class="catalog-icon">✍️</div>
+                <h3>书写练习</h3>
+                <p>重点汉字笔顺 + 手写板</p>
+            </div>
+            <div class="catalog-card" onclick="location.href='quiz_sides.html'">
+                <div class="catalog-icon">✅</div>
+                <h3>测验与拓展</h3>
+                <p>选词填空 + 同义转换 + 图片选择</p>
+            </div>
+        </div>
+    </div>
+    <div class="tips-card">
+        <h4>💡 学习路线</h4>
+        <ul>
+            <li>📖 1. 先阅读【课文与对话】，理解语境，点击🔊按钮跟读模仿</li>
+            <li>📝 2. 学习【语法精讲】，掌握“一边A，一边B”的用法和常见搭配</li>
+            <li>✍️ 3. 进入【书写练习】，学习重点汉字的笔顺</li>
+            <li>✅ 4. 最后完成【测验与拓展】，检验学习成果</li>
+        </ul>
+    </div>
+    <div class="footer-encouragement">
+        <p>🎉 每天练习一点点，同时做两件事的表达轻松掌握！ 🎉</p>
+    </div>
+</div>
+</body>
+</html>

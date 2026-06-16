@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>一边……一边…… · 灵动语法实验室</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f5fa;
+            padding: 24px 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e6f5c, #289672);
+            padding: 1.5rem 2rem;
+            color: white;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 0.8rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            color: white;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-left: 6px solid #289672;
+            padding-left: 0.9rem;
+            margin: 1.8rem 0 1.2rem 0;
+            color: #1e4a3b;
+            letter-spacing: -0.3px;
+        }
+
+        /* 看图选择：三张卡片，动作并排 */
+        .gallery-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        .pic-card {
+            flex: 1;
+            min-width: 260px;
+            background: #fffdf7;
+            border-radius: 36px;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #efe3cf;
+        }
+        .double-icons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 12px;
+        }
+        .action-icon {
+            background: #fdf3e4;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            text-align: center;
+            border-radius: 50%;
+            font-size: 2.5rem;
+            box-shadow: inset 0 1px 3px #0001, 0 6px 12px rgba(0,0,0,0.03);
+        }
+        .action-plus {
+            font-size: 1.8rem;
+            color: #b0aa8c;
+            font-weight: 600;
+        }
+        .pic-label {
+            font-size: 0.7rem;
+            color: #9b7b5c;
+            background: #fff0e0;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 60px;
+            font-weight: 500;
+            margin: 6px 0 10px 0;
+        }
+        .choice-buttons {
+            margin-top: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+        }
+        .pic-option {
+            background: #eef2fa;
+            border: 1px solid #d4e0e9;
+            border-radius: 60px;
+            padding: 0.35rem 0.9rem;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: 0.1s;
+            font-weight: 500;
+        }
+        .pic-option.selected {
+            background: #289672;
+            color: white;
+            border-color: #1e6f5c;
+        }
+        .pic-feedback {
+            font-size: 0.7rem;
+            margin-top: 10px;
+            min-height: 36px;
+            font-weight: 500;
+        }
+
+        /* 看图叙写板块 */
+        .narrative-master {
+            background: #fefaf2;
+            border-radius: 36px;
+            padding: 1.2rem;
+        }
+        .demo-area {
+            background: #e8f3ef;
+            border-radius: 28px;
+            padding: 1rem 1.3rem;
+            margin-bottom: 2rem;
+            border-left: 6px solid #289672;
+        }
+        .demo-sentences {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 10px;
+        }
+        .demo-badge {
+            background: white;
+            border-radius: 60px;
+            padding: 0.3rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1e6f5c;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+        .practice-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .practice-item {
+            background: white;
+            border-radius: 36px;
+            padding: 1.2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border: 1px solid #ede5d6;
+        }
+        .practice-visual {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 1.2rem;
+            background: #fef8ef;
+            border-radius: 28px;
+            padding: 0.8rem 1.2rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .icon-pair {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .icon-circle {
+            background: #fdf0df;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            text-align: center;
+            border-radius: 50%;
+            font-size: 2.8rem;
+        }
+        .icon-plus {
+            font-size: 1.5rem;
+            color: #ac9f83;
+            font-weight: 600;
+        }
+        .tip-corner {
+            margin-left: auto;
+            font-size: 0.65rem;
+            background: #e8dfcf;
+            padding: 4px 12px;
+            border-radius: 60px;
+            color: #5b4a32;
+        }
+        .sentence-group {
+            margin-top: 8px;
+            background: #fdfdf5;
+            border-radius: 28px;
+            padding: 0.8rem;
+        }
+        .single-sentence-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .sentence-index {
+            font-weight: 700;
+            background: #e0e9e5;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+        .practice-input {
+            flex: 3;
+            padding: 0.6rem 1rem;
+            border: 2px solid #e2dbc9;
+            border-radius: 60px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            background: white;
+        }
+        .practice-input:focus {
+            border-color: #289672;
+            outline: none;
+        }
+        .check-single-sentence {
+            background: #289672;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 0.4rem 1.2rem;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .sentence-feedback {
+            font-size: 0.7rem;
+            margin-left: 40px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        /* 移除了每个图片下方的额外说明行，只保留状态栏 */
+        .task-status {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: right;
+            border-top: 1px solid #efebdf;
+            padding-top: 8px;
+        }
+        /* 句子诊所 */
+        .judge-card {
+            background: #fffcf7;
+            border-radius: 24px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #f0e4d4;
+        }
+        .judge-sentence {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .judge-text {
+            font-weight: 500;
+            background: #fbf3e8;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+        }
+        .judge-actions button {
+            background: #eef2fa;
+            border: none;
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            margin: 0 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .btn-submit {
+            background: #289672;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 0.7rem 1.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-reset {
+            background: #e9ecef;
+            color: #2c3e4e;
+            margin-left: 1rem;
+        }
+        .progress-bar {
+            background: #e2e8f0;
+            border-radius: 100px;
+            height: 12px;
+            margin: 1rem 0 0.5rem;
+        }
+        .progress-fill {
+            width: 0%;
+            height: 12px;
+            background: #289672;
+            border-radius: 100px;
+            transition: width 0.3s;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.8rem;
+            background: #fafcfb;
+            border-top: 1px solid #e2ede8;
+        }
+        @media (max-width: 780px) {
+            .content { padding: 1rem; }
+            .gallery-row { flex-direction: column; align-items: center; }
+            .practice-visual { flex-direction: column; align-items: flex-start; }
+            .tip-corner { margin-left: 0; margin-top: 6px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🎵 一边……一边…… · 深度语法工坊</h1>
+        <a href="index.html" class="back-home">← 返回目录</a>
+    </div>
+    <div class="content">
+        
+        <!-- █ 第一部分：看图选句（3个种类，图片并排）-->
+        <div class="section-title">🍬 看图选句 · 哪个表达可以同时发生？</div>
+        <div class="gallery-row" id="galleryRow">
+            <div class="pic-card" data-idx="0">
+                <div class="double-icons"><div class="action-icon">🎹</div><span class="action-plus">+</span><div class="action-icon">🎤</div></div>
+                <div class="pic-label">弹钢琴 · 唱歌</div>
+                <div class="choice-buttons"><span class="pic-option" data-choice="a">一边弹琴一边看书</span><span class="pic-option" data-choice="b">一边弹琴一边唱歌</span><span class="pic-option" data-choice="c">一边弹琴一边跑步</span></div>
+                <div class="pic-feedback" id="picFeed0"></div>
+            </div>
+            <div class="pic-card" data-idx="1">
+                <div class="double-icons"><div class="action-icon">🍳</div><span class="action-plus">+</span><div class="action-icon">📻</div></div>
+                <div class="pic-label">烹饪 · 听广播</div>
+                <div class="choice-buttons"><span class="pic-option" data-choice="a">一边做饭一边听广播</span><span class="pic-option" data-choice="b">一边做饭一边睡觉</span><span class="pic-option" data-choice="c">一边做饭一边游泳</span></div>
+                <div class="pic-feedback" id="picFeed1"></div>
+            </div>
+            <div class="pic-card" data-idx="2">
+                <div class="double-icons"><div class="action-icon">🏃‍♂️</div><span class="action-plus">+</span><div class="action-icon">🎧</div></div>
+                <div class="pic-label">跑步 · 听音乐</div>
+                <div class="choice-buttons"><span class="pic-option" data-choice="a">一边跑步一边写作业</span><span class="pic-option" data-choice="b">一边跑步一边听音乐</span><span class="pic-option" data-choice="c">一边跑步一边画画</span></div>
+                <div class="pic-feedback" id="picFeed2"></div>
+            </div>
+        </div>
+
+        <!-- █ 第二部分：看图叙写（每道题写3个不同句子，相同句子判错；不再显示“内容已修改”提示）-->
+        <div class="section-title">✍️ 看图叙写 · 每张图片写出3个不同的正确句子</div>
+        <div class="narrative-master">
+            <div class="demo-area">
+                <div style="font-weight: 700; margin-bottom: 6px;">📖 示范题目 · 正确写法参考</div>
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <span style="font-size: 2rem;">🚶‍♀️</span><span style="font-size:1.2rem;">+</span><span style="font-size: 2rem;">🎶</span>
+                    <span class="pic-desc" style="background:#d9e6df;">走路 & 听歌</span>
+                </div>
+                <div class="demo-sentences">
+                    <span class="demo-badge">✅ 他一边走路一边听歌。</span>
+                    <span class="demo-badge">✅ 他一边听歌一边走路。</span>
+                    <span class="demo-badge">✅ 他边走路边听歌。</span>
+                </div>
+                <div style="font-size:0.7rem; color:#5f7c6b; margin-top: 8px;">💡 每个题目需要写出3个不同的正确句子（主语可变，结构必须正确，句子内容不能重复）</div>
+            </div>
+
+            <div class="practice-grid" id="practiceGrid">
+                <!-- 题目1 : 喝茶 + 看书 -->
+                <div class="practice-item" data-pid="0">
+                    <div class="practice-visual"><div class="icon-pair"><div class="icon-circle">🍵</div><span class="icon-plus">+</span><div class="icon-circle">📖</div></div><div class="tip-corner">喝茶 · 看书</div></div>
+                    <div class="sentence-group">
+                        <div class="single-sentence-row"><span class="sentence-index">1</span><input type="text" class="practice-input" placeholder="写出句子1" autocomplete="off"><button class="check-single-sentence" data-sentence-idx="0">✓ 批改</button></div>
+                        <div class="sentence-feedback" id="pracSentFeed0_0"></div>
+                        <div class="single-sentence-row"><span class="sentence-index">2</span><input type="text" class="practice-input" placeholder="写出句子2" autocomplete="off"><button class="check-single-sentence" data-sentence-idx="1">✓ 批改</button></div>
+                        <div class="sentence-feedback" id="pracSentFeed0_1"></div>
+                        <div class="single-sentence-row"><span class="sentence-index">3</span><input type="text" class="practice-input" placeholder="写出句子3" autocomplete="off"><button class="check-single-sentence" data-sentence-idx="2">✓ 批改</button></div>
+                        <div class="sentence-feedback" id="pracSentFeed0_2"></div>
+                        <div class="task-status" id="taskStatus0">📌 尚未完成3个正确句子</div>
+                    </div>
+                </div>
+                <!-- 题目2 : 画画 + 听音乐 -->
+                <div class="practice-item" data-pid="1">
+                    <div class="practice-visual"><div class="icon-pair"><div class="icon-circle">🎨</div><span class="icon-plus">+</span><div class="icon-circle">🎧</div></div><div class="tip-corner">画画 · 听音乐</div></div>
+                    <div class="sentence-group">
+                        <div class="single-sentence-row"><span class="sentence-index">1</span><input type="text" class="practice-input" placeholder="写出句子1" autocomplete="off"><button class="check-single-sentence" data-sentence-idx="0">✓ 批改</button></div>
+                        <div class="sentence-feedback" id="pracSentFeed1_0"></div>
+                        <div class="single-sentence-row"><span class="sentence-index">2</span><input type="text" class="practice-input" placeholder="写出句子2" autocomplete="off"><button class="check-single-sentence" data-sentence-idx="1">✓ 批改</button></div>
+                        <div class="sentence-feedback" id="pracSentFeed1_1"></div>
+                        <div class="single-sentence-row"><span class="sentence-index">3</span><input type="text" class="practice-input" placeholder="写出句子3" autocomplete="off"><button class="check-single-sentence" data-sentence-idx="2">✓ 批改</button></div>
+                        <div class="sentence-feedback" id="pracSentFeed1_2"></div>
+                        <div class="task-status" id="taskStatus1">📌 尚未完成3个正确句子</div>
+                    </div>
+                </div>
+                <!-- 题目3 : 跳舞 + 唱歌 -->
+                <div class="practice-item" data-pid="2">
+                    <div class="practice-visual"><div class="icon-pair"><div class="icon-circle">💃</div><span class="icon-plus">+</span><div class="icon-circle">🎤</div></div><div class="tip-corner">跳舞 · 唱歌</div></div>
+                    <div class="sentence-group">
+                        <div class="single-sentence-row"><span class="sentence-index">1</span><input type="text" class="practice-input" placeholder="写出句子1" autocomplete="off"><button class="check-single-sentence" data-sentence-idx="0">✓ 批改</button></div>
+                        <div class="sentence-feedback" id="pracSentFeed2_0"></div>
+                        <div class="single-sentence-row"><span class="sentence-index">2</span><input type="text" class="practice-input" placeholder="写出句子2" autocomplete="off"><button class="check-single-sentence" data-sentence-idx="1">✓ 批改</button></div>
+                        <div class="sentence-feedback" id="pracSentFeed2_1"></div>
+                        <div class="single-sentence-row"><span class="sentence-index">3</span><input type="text" class="practice-input" placeholder="写出句子3" autocomplete="off"><button class="check-single-sentence" data-sentence-idx="2">✓ 批改</button></div>
+                        <div class="sentence-feedback" id="pracSentFeed2_2"></div>
+                        <div class="task-status" id="taskStatus2">📌 尚未完成3个正确句子</div>
+                    </div>
+                </div>
+            </div>
+            <div id="narrativeOverallMsg" style="margin-top: 20px; font-weight: 600; text-align: center;"></div>
+        </div>
+
+        <!-- █ 第三部分：句子诊所 -->
+        <div class="section-title">🧐 句子诊所 · 判断同时进行是否合理</div>
+        <div class="quiz-card" id="judgeSection" style="background:#FEFAF5;">
+            <div class="judge-card" data-judge-idx="0"><div class="judge-sentence"><span class="judge-text">🚗 他一边开车一边打电话。</span><div class="judge-actions"><button class="judge-correct">✔️ 正确</button><button class="judge-wrong">❌ 错误</button></div></div><div class="judge-feedback" id="judgeFeed0"></div></div>
+            <div class="judge-card" data-judge-idx="1"><div class="judge-sentence"><span class="judge-text">🧶 妈妈一边织毛衣一边看电视。</span><div class="judge-actions"><button class="judge-correct">✔️ 正确</button><button class="judge-wrong">❌ 错误</button></div></div><div class="judge-feedback" id="judgeFeed1"></div></div>
+            <div class="judge-card" data-judge-idx="2"><div class="judge-sentence"><span class="judge-text">📚 弟弟一边写作业一边玩游戏。</span><div class="judge-actions"><button class="judge-correct">✔️ 正确</button><button class="judge-wrong">❌ 错误</button></div></div><div class="judge-feedback" id="judgeFeed2"></div></div>
+            <div style="font-size:0.7rem; background:#EFF6FF; border-radius:60px; padding:6px 12px;">💡 根据生活常识：两个动作能否合理同时发生。</div>
+        </div>
+
+        <div style="display: flex; gap: 16px; margin: 28px 0 16px;">
+            <button class="btn-submit" id="submitAllBtn">🏆 提交全部并检查进度</button>
+            <button class="btn-submit btn-reset" id="resetAllBtn">🔄 重置所有内容</button>
+        </div>
+        <div class="section-title">📈 综合进度</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div id="progressText" style="text-align:right; font-size:0.75rem;">0 / 8 任务点</div>
+    </div>
+    <footer>🎯 每个图片必须写出3个不同且正确的句子（主语可变），相同句子判为错误。每完成一个小题进度都会更新。</footer>
+</div>
+
+<script>
+    // ========== 1. 看图选择 (3个) ==========
+    let picCorrect = [false, false, false];
+    const picAnswers = ['b', 'a', 'b'];
+
+    // ========== 2. 叙写板块：每道题3个句子，存储文本及正确性 ==========
+    let sentencesText = [
+        ["", "", ""],
+        ["", "", ""],
+        ["", "", ""]
+    ];
+    let sentenceValid = [
+        [false, false, false],
+        [false, false, false],
+        [false, false, false]
+    ];
+
+    // ========== 3. 句子诊所 (3个) ==========
+    let judgeResults = [false, false, false];
+    const judgeStandard = [false, true, false];
+
+    // 总任务点数 = 看图选择(3) + 叙写句子(9个独立) + 句子诊所(3) = 15个小任务点
+    // 进度显示完成数量 / 15
+    function updateGlobalProgress() {
+        let picCompleted = picCorrect.filter(v => v === true).length;
+        let narrativeCompleted = sentenceValid.flat().filter(v => v === true).length;
+        let judgeCompleted = judgeResults.filter(v => v === true).length;
+        let totalCompleted = picCompleted + narrativeCompleted + judgeCompleted;
+        let totalTasks = 3 + 9 + 3;  // 3看图 + 9个句子 + 3诊所
+        let percent = (totalCompleted / totalTasks) * 100;
+        document.getElementById('progressFill').style.width = percent + "%";
+        document.getElementById('progressText').innerText = `${totalCompleted} / ${totalTasks} 任务点`;
+        
+        // 额外全通庆祝
+        if (totalCompleted === totalTasks && !window._finalCelebrated) {
+            window._finalCelebrated = true;
+            setTimeout(() => alert('🏆 完美通关！所有看图选择、9个叙写句子（无重复）、3道句子诊所全部正确！'), 60);
+        } else if (totalCompleted !== totalTasks) {
+            window._finalCelebrated = false;
+        }
+        // 显示叙写板块总体状态
+        const narrativeMsgDiv = document.getElementById('narrativeOverallMsg');
+        let needSentences = 9 - narrativeCompleted;
+        if (narrativeCompleted === 9) narrativeMsgDiv.innerHTML = '🎉 叙写板块完美！9个句子全部正确且无重复！ ✔️';
+        else narrativeMsgDiv.innerHTML = `✍️ 叙写板块进度 (正确不重复句子 ${narrativeCompleted}/9 个)，还需 ${needSentences} 个正确句子。`;
+    }
+
+    // 验证语法和动作匹配
+    function validateGrammarAndAction(text, practiceId) {
+        let str = text.trim();
+        if (str.length < 4) return false;
+        let structureValid = /一边.+一边/.test(str) || /边.+边/.test(str) || /一面.+一面/.test(str);
+        if (!structureValid) return false;
+        if (practiceId === 0) {
+            return (/(喝茶|饮茶|品茶)/.test(str) && /(看书|读书|阅读)/.test(str));
+        } else if (practiceId === 1) {
+            return (/(画画|绘画|作画)/.test(str) && /(听音乐|听歌|听曲)/.test(str));
+        } else if (practiceId === 2) {
+            return (/(跳舞|舞蹈)/.test(str) && /(唱歌|歌唱)/.test(str));
+        }
+        return false;
+    }
+
+    // 检查同题目内是否有重复（与当前sid之外的句子比较）
+    function hasDuplicateWithinTask(pid, sid, rawText) {
+        let normalized = rawText.trim().replace(/\s+/g, ' ');
+        for (let i = 0; i < 3; i++) {
+            if (i !== sid && sentencesText[pid][i] !== "") {
+                let otherNorm = sentencesText[pid][i].trim().replace(/\s+/g, ' ');
+                if (otherNorm === normalized) return true;
+            }
+        }
+        return false;
+    }
+
+    // 更新单个句子的状态（无“内容已修改”字样，只显示正确/错误原因）
+    function updateSentence(pid, sid, rawText) {
+        let trimmed = rawText.trim();
+        if (trimmed === "") {
+            sentenceValid[pid][sid] = false;
+            sentencesText[pid][sid] = "";
+            updateSentenceUI(pid, sid, false, "句子为空，请填写内容。", null);
+            updateTaskStatusUI(pid);
+            updateGlobalProgress();
+            return false;
+        }
+        let grammarOk = validateGrammarAndAction(trimmed, pid);
+        let duplicate = hasDuplicateWithinTask(pid, sid, trimmed);
+        let isValid = grammarOk && (!duplicate);
+        sentencesText[pid][sid] = trimmed;
+        sentenceValid[pid][sid] = isValid;
+        let message = "";
+        if (!grammarOk) message = "❌ 语法或动作不符：请使用“一边…一边…”/“边…边…”结构，动作必须匹配图片。";
+        else if (duplicate) message = "❌ 句子重复：同一图片内不能填写相同的句子，请换一个表达（可变换主语或语序）。";
+        else message = "✅ 句子正确！";
+        updateSentenceUI(pid, sid, isValid, message, null);
+        updateTaskStatusUI(pid);
+        updateGlobalProgress();
+        return isValid;
+    }
+
+    function updateSentenceUI(pid, sid, isValid, message, inputEl) {
+        const feedDiv = document.getElementById(`pracSentFeed${pid}_${sid}`);
+        if (feedDiv) {
+            feedDiv.innerHTML = message;
+            feedDiv.style.color = isValid ? "#2c7a5a" : "#c0392b";
+        }
+        // 边框颜色
+        let targetInput = inputEl;
+        if (!targetInput) {
+            targetInput = document.querySelector(`.practice-item[data-pid="${pid}"] .single-sentence-row:nth-child(${sid*2+1}) .practice-input`);
+        }
+        if (targetInput) targetInput.style.borderColor = isValid ? "#289672" : "#e2dbc9";
+    }
+
+    function updateTaskStatusUI(pid) {
+        const allValid = sentenceValid[pid][0] && sentenceValid[pid][1] && sentenceValid[pid][2];
+        const statusDiv = document.getElementById(`taskStatus${pid}`);
+        if (allValid) {
+            statusDiv.innerHTML = '✅ 优秀！本题3个正确且不同的句子 ✔️';
+            statusDiv.style.color = "#1f8a4c";
+        } else {
+            let correctCount = sentenceValid[pid].filter(v => v === true).length;
+            statusDiv.innerHTML = `📝 还需完成 ${3 - correctCount} 个正确且不重复的句子 (共需3句)`;
+            statusDiv.style.color = "#b0653a";
+        }
+    }
+
+    // 绑定叙写事件 (无“内容已修改”文本)
+    function bindNarrativeEvents() {
+        const practiceItems = document.querySelectorAll('.practice-item');
+        practiceItems.forEach(item => {
+            const pid = parseInt(item.getAttribute('data-pid'));
+            const rows = item.querySelectorAll('.single-sentence-row');
+            rows.forEach((row, sid) => {
+                const input = row.querySelector('.practice-input');
+                const btn = row.querySelector('.check-single-sentence');
+                if (btn && input) {
+                    btn.addEventListener('click', () => {
+                        const userText = input.value;
+                        updateSentence(pid, sid, userText);
+                    });
+                    input.addEventListener('input', (e) => {
+                        // 用户修改内容后，仅重置该句的正确状态，但不显示额外文字提示（清空反馈文字并重置边框）
+                        if (sentenceValid[pid][sid] === true || sentencesText[pid][sid] !== e.target.value) {
+                            sentenceValid[pid][sid] = false;
+                            sentencesText[pid][sid] = "";
+                            const feedDiv = document.getElementById(`pracSentFeed${pid}_${sid}`);
+                            if (feedDiv) feedDiv.innerHTML = "";   // 清空反馈，不显示“已修改”
+                            if (input) input.style.borderColor = "#e2dbc9";
+                            updateTaskStatusUI(pid);
+                            updateGlobalProgress();
+                        }
+                    });
+                }
+            });
+        });
+    }
+
+    // 看图选择事件
+    function initPictureChoices() {
+        const cards = document.querySelectorAll('.pic-card');
+        cards.forEach((card, idx) => {
+            const opts = card.querySelectorAll('.pic-option');
+            opts.forEach(opt => {
+                opt.addEventListener('click', () => {
+                    opts.forEach(o => o.classList.remove('selected'));
+                    opt.classList.add('selected');
+                    let choice = opt.getAttribute('data-choice');
+                    let correct = (choice === picAnswers[idx]);
+                    picCorrect[idx] = correct;
+                    let fb = document.getElementById(`picFeed${idx}`);
+                    fb.innerHTML = correct ? '✅ 正确！两个动作可以同时进行。' : '❌ 不符合逻辑，再选一次吧。';
+                    updateGlobalProgress();
+                });
+            });
+        });
+    }
+
+    // 句子诊所
+    function initJudgeModule() {
+        const judgeCards = document.querySelectorAll('[data-judge-idx]');
+        judgeCards.forEach(card => {
+            const idx = parseInt(card.getAttribute('data-judge-idx'));
+            const correctBtn = card.querySelector('.judge-correct');
+            const wrongBtn = card.querySelector('.judge-wrong');
+            const feedSpan = document.getElementById(`judgeFeed${idx}`);
+            function setJudge(userChoseTrue) {
+                let isAnswerMatch = (userChoseTrue === judgeStandard[idx]);
+                judgeResults[idx] = isAnswerMatch;
+                feedSpan.innerHTML = isAnswerMatch ? '✔️ 判断正确！符合语法和常识。' : '❌ 判断错误，再想想两个动作能否合理同时进行。';
+                updateGlobalProgress();
+            }
+            correctBtn.addEventListener('click', () => setJudge(true));
+            wrongBtn.addEventListener('click', () => setJudge(false));
+        });
+    }
+
+    // 重置所有
+    function resetEverything() {
+        // 重置看图
+        picCorrect = [false, false, false];
+        for(let i=0;i<3;i++) {
+            let fb = document.getElementById(`picFeed${i}`);
+            if(fb) fb.innerHTML = '';
+            const card = document.querySelectorAll('.pic-card')[i];
+            if(card) card.querySelectorAll('.pic-option').forEach(o => o.classList.remove('selected'));
+        }
+        // 重置叙写
+        sentencesText = [["", "", ""], ["", "", ""], ["", "", ""]];
+        sentenceValid = [[false,false,false],[false,false,false],[false,false,false]];
+        for(let p=0;p<3;p++) {
+            for(let s=0;s<3;s++) {
+                let feed = document.getElementById(`pracSentFeed${p}_${s}`);
+                if(feed) feed.innerHTML = '';
+                let inputRow = document.querySelector(`.practice-item[data-pid="${p}"] .single-sentence-row:nth-child(${s*2+1}) .practice-input`);
+                if(inputRow) {
+                    inputRow.value = '';
+                    inputRow.style.borderColor = "#e2dbc9";
+                }
+            }
+            let statusDiv = document.getElementById(`taskStatus${p}`);
+            if(statusDiv) statusDiv.innerHTML = '📌 尚未完成3个正确句子';
+        }
+        // 重置诊所
+        judgeResults = [false, false, false];
+        for(let i=0;i<3;i++) {
+            let feedSpan = document.getElementById(`judgeFeed${i}`);
+            if(feedSpan) feedSpan.innerHTML = '';
+        }
+        updateGlobalProgress();
+        window._finalCelebrated = false;
+    }
+
+    function submitAll() {
+        updateGlobalProgress();
+        let totalCompleted = picCorrect.filter(v=>v).length + sentenceValid.flat().filter(v=>v).length + judgeResults.filter(v=>v).length;
+        let totalTasks = 15;
+        if (totalCompleted === totalTasks) alert("🌟 完美！所有任务点（3看图+9叙写+3诊所）全部正确！");
+        else alert(`📋 当前完成 ${totalCompleted}/${totalTasks} 个任务点，继续努力！`);
+    }
+
+    initPictureChoices();
+    bindNarrativeEvents();
+    initJudgeModule();
+    document.getElementById('submitAllBtn').addEventListener('click', submitAll);
+    document.getElementById('resetAllBtn').addEventListener('click', () => { if(confirm('重置所有进度？')) resetEverything(); });
+    updateGlobalProgress();
+</script>
+</body>
+</html>

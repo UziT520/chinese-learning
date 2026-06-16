@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>汉语学习平台 - 课文与对话 | 一边……一边……</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background: #f0f4f8;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e6f5c 0%, #289672 100%);
+            padding: 1.5rem 2rem;
+            color: white;
+        }
+        .header h1 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+        .back-home {
+            display: inline-block;
+            margin-top: 0.8rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            color: white;
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+        .content { padding: 2rem; }
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-bottom: 3px solid #e9ecef;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            color: #289672;
+        }
+        .textbook-content, .dialog-content {
+            background: #fef9e8;
+            padding: 1.2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+        .textbook-line, .dialog-item {
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed #e2dccd;
+        }
+        .textbook-line:last-child, .dialog-item:last-child { border-bottom: none; }
+        .textbook-chinese {
+            font-size: 1.1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 0.3rem;
+        }
+        .audio-btn {
+            background: #eef2fa;
+            border: none;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            color: #289672;
+        }
+        .audio-btn:hover { background: #289672; color: white; }
+        .pinyin { font-size: 0.8rem; color: #6c757d; margin-bottom: 0.2rem; }
+        .speaker { font-weight: 700; color: #2c3e4e; margin-bottom: 0.2rem; }
+        .highlight { color: #289672; font-weight: 600; background: #e6f5ef; padding: 0 4px; border-radius: 8px; }
+        footer { text-align: center; padding: 1rem; background: #f8fafc; border-top: 1px solid #eef2f8; }
+        footer a { color: #289672; text-decoration: none; }
+        @media (max-width: 600px) { .content { padding: 1rem; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📖 课文与对话 · 一边……一边……</h1>
+        <a href="index.html" class="back-home">← 返回课程目录</a>
+    </div>
+    <div class="content">
+        <div class="section-title"><span>📚</span> 课文</div>
+        <div class="textbook-content">
+            <div class="textbook-line"><div class="textbook-chinese">小丽一边走路，一边听音乐。<button class="audio-btn">🔊 听</button></div><div class="pinyin">Xiǎo Lì yībiān zǒulù, yībiān tīng yīnyuè.</div></div>
+            <div class="textbook-line"><div class="textbook-chinese">她觉得很放松。<button class="audio-btn">🔊 听</button></div><div class="pinyin">Tā juéde hěn fàngsōng.</div></div>
+            <div class="textbook-line"><div class="textbook-chinese">到了教室，她看见李明<span class="highlight">一边</span>喝咖啡，<span class="highlight">一边</span>看书。<button class="audio-btn">🔊 听</button></div><div class="pinyin">Dàole jiàoshì, tā kànjiàn Lǐ Míng yībiān hē kāfēi, yībiān kàn shū.</div></div>
+            <div class="textbook-line"><div class="textbook-chinese">小丽问他：“你怎么能同时做两件事？”<button class="audio-btn">🔊 听</button></div><div class="pinyin">Xiǎo Lì wèn tā: "Nǐ zěnme néng tóngshí zuò liǎng jiàn shì?"</div></div>
+            <div class="textbook-line"><div class="textbook-chinese">李明笑着说：“我习惯了，<span class="highlight">一边</span>学习<span class="highlight">一边</span>喝咖啡很享受。”<button class="audio-btn">🔊 听</button></div><div class="pinyin">Lǐ Míng xiào zhe shuō: "Wǒ xíguàn le, yībiān xuéxí yībiān hē kāfēi hěn xiǎngshòu."</div></div>
+            <div class="textbook-line"><div class="textbook-chinese">小丽觉得很有意思，她也想试试<span class="highlight">一边</span>做作业<span class="highlight">一边</span>听音乐。<button class="audio-btn">🔊 听</button></div><div class="pinyin">Xiǎo Lì juéde hěn yǒuyìsi, tā yě xiǎng shìshi yībiān zuò zuòyè yībiān tīng yīnyuè.</div></div>
+            <div class="textbook-line"><div class="textbook-chinese">后来，小丽发现，<span class="highlight">一边</span>学习<span class="highlight">一边</span>听轻音乐让她的效率更高了。<button class="audio-btn">🔊 听</button></div><div class="pinyin">Hòulái, Xiǎo Lì fāxiàn, yībiān xuéxí yībiān tīng qīng yīnyuè ràng tā de xiàolǜ gèng gāo le.</div></div>
+        </div>
+        <div class="section-title"><span>💬</span> 情景对话</div>
+        <div class="dialog-content">
+            <div class="dialog-item"><div class="speaker">小丽</div><div class="textbook-chinese">“我喜欢一边做饭一边听新闻。”<button class="audio-btn">🔊 听</button></div><div class="pinyin">Wǒ xǐhuan yībiān zuòfàn yībiān tīng xīnwén.</div></div>
+            <div class="dialog-item"><div class="speaker">李明</div><div class="textbook-chinese">“真巧！我也经常一边运动一边听播客。”<button class="audio-btn">🔊 听</button></div><div class="pinyin">Zhēn qiǎo! Wǒ yě jīngcháng yībiān yùndòng yībiān tīng bōkè.</div></div>
+            <div class="dialog-item"><div class="speaker">小丽</div><div class="textbook-chinese">“那我们可以一边聊天一边喝咖啡。”<button class="audio-btn">🔊 听</button></div><div class="pinyin">Nà wǒmen kěyǐ yībiān liáotiān yībiān hē kāfēi.</div></div>
+        </div>
+    </div>
+    <footer><a href="index.html">← 返回课程目录</a></footer>
+</div>
+<script>
+    function speakText(text) {
+        if (!window.speechSynthesis) return;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-CN';
+        utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+    }
+    document.querySelectorAll('.audio-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            let parent = this.closest('.textbook-chinese');
+            if (parent) {
+                let clone = parent.cloneNode(true);
+                clone.querySelectorAll('.audio-btn').forEach(b => b.remove());
+                speakText(clone.innerText.trim());
+            }
+        });
+    });
+</script>
+</body>
+</html>
